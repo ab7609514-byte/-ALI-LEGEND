@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALI LEGEND</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080914;color:white;
+ font-family:Cairo,sans-serif;text-align:center;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(circle at 20% 20%,#5321a544,transparent 35%),
+ radial-gradient(circle at 80% 70%,#007bff33,transparent 35%);
+}
+header{padding:35px 15px}
+.logo{
+ font-size:43px;font-weight:900;letter-spacing:3px;
+ color:#b58aff;text-shadow:0 0 25px #8b4dff;
+}
+.subtitle{color:#aaa}
+.container{max-width:850px;margin:auto;padding:15px}
+.card{
+ background:#151629dd;border:1px solid #ffffff18;
+ border-radius:22px;padding:23px;margin:17px 0;
+ box-shadow:0 8px 35px #0008;
+}
+h2{color:#c5a3ff}
+button{
+ border:0;border-radius:13px;padding:13px 22px;
+ font-family:inherit;font-weight:bold;font-size:16px;
+ background:linear-gradient(120deg,#8145ff,#287dff);
+ color:white;cursor:pointer;margin:7px;
+ transition:.2s;
+}
+button:hover{transform:scale(1.06);filter:brightness(1.2)}
+input{
+ background:#080914;border:1px solid #7550ba;
+ border-radius:10px;padding:12px;color:white;
+ font:inherit;width:130px;text-align:center;
+}
+.page{display:none}
+.page.active{display:block;animation:show .5s}
+@keyframes show{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.big{font-size:65px}
+.score{color:#ffda69;font-size:21px;font-weight:bold}
+.gamebtn{background:#242746;border:1px solid #7651c5}
+#reactionBox{
+ height:140px;border-radius:20px;
+ background:#292d48;display:grid;place-items:center;
+ font-size:23px;font-weight:bold;cursor:pointer;
+ margin:15px 0;
+}
+#reactionBox.ready{background:#087e50}
+#reactionBox.wait{background:#a52c45}
+footer{padding:30px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ALI LEGEND</div>
+ <div class="subtitle">THE LEGENDARY ARCADE EXPERIENCE</div>
+</header>
+
+<div class="container">
+
+<section id="home" class="page active">
+ <div class="card">
+  <div class="big">👑</div>
+  <h1>أهلاً بالأسطورة علي</h1>
+  <p>مو كل يوم يكون يومك بالامتحان...</p>
+  <p>بس الأساطير ما تستسلم من محاولة وحدة!</p>
+  <button onclick="go('games')">ابدأ المغامرة 🚀</button>
+ </div>
+ <div class="card">
+  <h2>🏆 سجل إنجازاتك</h2>
+  <div class="score" id="score">0 نقطة</div>
+  <p>اجمع النقاط وافتح لقب الأسطورة.</p>
+ </div>
+<button onclick="go('aliFinalPage')">💌 رسالتك الخاصة يا علي</button>
+</section>
+
+<section id="games" class="page">
+ <h1>🎮 اختر لعبتك</h1>
+ <div class="card">
+  <div class="big">🧠</div>
+  <h2>تحدي الذكاء</h2>
+  <p>جاوب على الأسئلة واجمع النقاط.</p>
+  <button onclick="startQuiz()">العب الآن</button>
+ </div>
+ <div class="card">
+  <div class="big">🎯</div>
+  <h2>خمن الرقم</h2>
+  <p>اكتشف الرقم السري من 1 إلى 20.</p>
+  <button onclick="startGuess()">العب الآن</button>
+ </div>
+ <div class="card">
+  <div class="big">⚡</div>
+  <h2>سرعة البرق</h2>
+  <p>اختبر سرعة رد فعلك.</p>
+  <button onclick="startReaction()">العب الآن</button>
+ </div>
+ <div class="card">
+  <div class="big">🔢</div>
+  <h2>تحدي الحساب</h2>
+  <p>حل العمليات الرياضية بسرعة.</p>
+  <button onclick="startMath()">العب الآن</button>
+ </div>
+ 
+<div class="card">
+<h2>🧩 اختبار الذاكرة</h2>
+<p>احفظ تسلسل الألوان وكرره.</p>
+<button onclick="memoryStart()">ابدأ</button>
+</div>
+<div class="card">
+<h2>🔐 فك الشفرة</h2>
+<p>اكتشف الرقم السري.</p>
+<button onclick="codeStart()">ابدأ</button>
+</div>
+<div class="card">
+<h2>🔤 ترتيب الكلمات</h2>
+<p>اكتشف الكلمة من الحروف المبعثرة.</p>
+<button onclick="wordStart()">ابدأ</button>
+</div>
+<div class="card">
+<h2>⏱️ ماراثون الرياضيات</h2>
+<p>60 ثانية من التحدي!</p>
+<button onclick="raceStart()">ابدأ</button>
+</div>
+
+<button onclick="go('home')">رجوع</button>
+</section>
+
+<section id="quiz" class="page">
+ <div class="card">
+  <h2>🧠 تحدي الذكاء</h2>
+  <p id="qnum"></p>
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p id="qfeedback"></p>
+  <button onclick="go('games')">خروج</button>
+ </div>
+</section>
+
+<section id="guess" class="page">
+ <div class="card">
+  <h2>🎯 خمن الرقم</h2>
+  <p>أفكر برقم من 1 إلى 20!</p>
+  <input id="guessInput" type="number" min="1" max="20">
+  <button onclick="checkGuess()">تخمين</button>
+  <h2 id="guessMsg">يلا وريني ذكاءك!</h2>
+  <p id="guessCount"></p>
+  <button onclick="startGuess()">إعادة اللعب</button>
+  <button onclick="go('games')">رجوع</button>
+ </div>
+</section>
+
+<section id="reaction" class="page">
+ <div class="card">
+  <h2>⚡ سرعة البرق</h2>
+  <p>اضغط ابدأ، وانتظر اللون الأخضر ثم اضغط بسرعة!</p>
+  <div id="reactionBox" onclick="tapReaction()">
+   اضغط ابدأ
+  </div>
+  <button onclick="startReaction()">ابدأ التحدي</button>
+  <p id="reactionResult"></p>
+  <button onclick="go('games')">رجوع</button>
+ </div>
+</section>
+
+<section id="math" class="page">
+ <div class="card">
+  <h2>🔢 تحدي الحساب</h2>
+  <h1 id="mathQuestion">?</h1>
+  <input id="mathInput" type="number">
+  <button onclick="checkMath()">تحقق</button>
+  <p id="mathMsg"></p>
+  <button onclick="startMath()">سؤال جديد</button>
+  <button onclick="go('games')">رجوع</button>
+ </div>
+</section>
+
+<section id="gift" class="page">
+ <div class="card">
+  <div class="big">🏆</div>
+  <h1>ALI THE LEGEND</h1>
+  <h2>رسالة خاصة إلك يا علي ❤️</h2>
+  <p>
+   صديقي علي، مو مهم شنو صار بالامتحان،
+   المهم إنك حاولت وتعبت وقريت.
+   لا تخلي امتحان واحد يحدد قيمتك.
+   الجايات أحلى وأنت تكدر تحقق اللي تريده.
+  </p>
+  <h2>تبقى أسطورة يا علي 👑</h2>
+  <button onclick="go('home')">العودة للبداية</button>
+ </div>
+</section>
+
+
+<section id="memory" class="page">
+<div class="card">
+<h2>🧩 اختبار الذاكرة</h2>
+<h2 id="memLevel">المستوى 1</h2>
+<p id="memMsg">احفظ التسلسل!</p>
+<div id="memButtons"></div>
+<button onclick="memoryStart()">إعادة</button>
+<button onclick="go('games')">رجوع</button>
+</div></section>
+
+<section id="codegame" class="page">
+<div class="card">
+<h2>🔐 فك الشفرة</h2>
+<p>اكتشف الرقم المكون من 3 خانات مختلفة.</p>
+<p id="codeHint"></p>
+<input id="codeInput" type="number" placeholder="3 أرقام">
+<button onclick="codeCheck()">تحقق</button>
+<p id="codeMsg"></p>
+<button onclick="codeStart()">إعادة</button>
+<button onclick="go('games')">رجوع</button>
+</div></section>
+
+<section id="wordgame" class="page">
+<div class="card">
+<h2>🔤 ترتيب الكلمات</h2>
+<h1 id="scrambledWord"></h1>
+<input id="wordInput" placeholder="اكتب الكلمة">
+<button onclick="wordCheck()">تحقق</button>
+<p id="wordMsg"></p>
+<button onclick="wordStart()">كلمة جديدة</button>
+<button onclick="go('games')">رجوع</button>
+</div></section>
+
+<section id="racegame" class="page">
+<div class="card">
+<h2>⏱️ ماراثون الرياضيات</h2>
+<h1 id="raceTime">60</h1>
+<h2 id="raceQuestion"></h2>
+<input id="raceInput" type="number">
+<button onclick="raceCheck()">جاوب</button>
+<p id="raceMsg"></p>
+<p id="racePoints">0 إجابة صحيحة</p>
+<button onclick="raceStart()">إعادة</button>
+<button onclick="go('games')">رجوع</button>
+</div></section>
+
+</div>
+
+<footer>MADE WITH ❤️ FOR ALI | 2026</footer>
+
+<script>
+let points=0;
+function addPoints(n){
+ points+=n;
+ document.getElementById('score').innerText=points+' نقطة';
+}
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+const questions=[
+ {q:"شنو ناتج 9 × 8؟",a:["72","81","64"],c:0},
+ {q:"شنو عاصمة العراق؟",a:["البصرة","بغداد","الموصل"],c:1},
+ {q:"كم عدد أيام الأسبوع؟",a:["5","6","7"],c:2},
+ {q:"شنو أكبر كوكب بالمجموعة الشمسية؟",a:["المشتري","الأرض","المريخ"],c:0},
+ {q:"كم يساوي 100 ÷ 4؟",a:["20","25","40"],c:1}
+];
+let qi=0;
+function startQuiz(){
+ qi=0;go('quiz');showQuestion();
+}
+function showQuestion(){
+ let q=questions[qi];
+ document.getElementById('qnum').innerText='السؤال '+(qi+1)+' / '+questions.length;
+ document.getElementById('question').innerText=q.q;
+ document.getElementById('qfeedback').innerText='';
+ document.getElementById('answers').innerHTML='';
+ q.a.forEach((a,i)=>{
+  let b=document.createElement('button');
+  b.className='gamebtn';b.innerText=a;
+  b.onclick=()=>answer(i);
+  document.getElementById('answers').appendChild(b);
+ });
+}
+function answer(i){
+ if(i===questions[qi].c){
+  addPoints(10);
+  document.getElementById('qfeedback').innerText='🔥 صحيح! +10 نقاط';
+ }else{
+  document.getElementById('qfeedback').innerText='مو مشكلة، حاول بالسؤال الجاي!';
+ }
+ document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);
+ setTimeout(()=>{
+  qi++;
+  if(qi<questions.length)showQuestion();
+  else{
+   document.getElementById('question').innerText='خلص التحدي! 🏆';
+   document.getElementById('answers').innerHTML='<button onclick="go(\'games\')">الألعاب</button><button onclick="go(\'gift\')">استلم رسالتك ❤️</button>';
+   document.getElementById('qnum').innerText='نتيجتك وصلت!';
+  }
+ },1100);
+}
+
+let secret,tries;
+function startGuess(){
+ secret=Math.floor(Math.random()*20)+1;tries=0;
+ document.getElementById('guessInput').value='';
+ document.getElementById('guessMsg').innerText='يلا خمن!';
+ document.getElementById('guessCount').innerText='';
+ go('guess');
+}
+function checkGuess(){
+ let n=Number(document.getElementById('guessInput').value);
+ if(!n||n<1||n>20)return;
+ tries++;
+ let msg=document.getElementById('guessMsg');
+ if(n===secret){
+  msg.innerText='🎉 بطل! عرفت الرقم!';
+  addPoints(20);
+  document.getElementById('guessCount').innerText='ربحت 20 نقطة!';
+ }else{
+  msg.innerText=n<secret?'⬆️ الرقم أكبر!':'⬇️ الرقم أصغر!';
+  document.getElementById('guessCount').innerText='المحاولات: '+tries;
+ }
+}
+
+
+let reactionTimer=null;
+let reactionStarted=false;
+let reactionFinished=false;
+let reactionStartTime=0;
+
+function startReaction(){
+  go('reaction');
+clearTimeout(reactionTimer);
+ reactionStarted=false;
+ reactionFinished=false;
+
+ const box=document.getElementById('reactionBox');
+ const result=document.getElementById('reactionResult');
+
+ if(!box || !result){
+  alert('تعذر العثور على عناصر اللعبة!');
+  return;
+ }
+
+ box.className='wait';
+ box.innerText='انتظر اللون الأخضر...';
+ result.innerText='لا تضغط قبل ظهور الأخضر!';
+
+ reactionTimer=setTimeout(()=>{
+  reactionStarted=true;
+  reactionStartTime=Date.now();
+  box.className='ready';
+  box.innerText='اضغط هسه! ⚡';
+  result.innerText='يلا بسرعة!';
+ },1500+Math.random()*3500);
+}
+
+function tapReaction(){
+ const box=document.getElementById('reactionBox');
+ const result=document.getElementById('reactionResult');
+
+ if(reactionFinished)return;
+
+ if(!reactionStarted){
+  clearTimeout(reactionTimer);
+  reactionFinished=true;
+  box.className='wait';
+  box.innerText='استعجلت! 😅';
+  result.innerText='انتظر اللون الأخضر وحاول مرة ثانية.';
+  return;
+ }
+
+ const t=Date.now()-reactionStartTime;
+ reactionStarted=false;
+ reactionFinished=true;
+
+ box.innerText=t+' ms';
+ box.className='ready';
+ result.innerText='زمن استجابتك: '+t+' ملي ثانية!';
+
+ if(t<250){
+  result.innerText+=' 🔥 سرعة خارقة! +20 نقطة';
+  addPoints(20);
+ }else if(t<400){
+  result.innerText+=' ممتاز! +10 نقاط';
+  addPoints(10);
+ }else{
+  result.innerText+=' حاول تحطم رقمك!';
+ }
+}
+let mathAnswer;
+function startMath(){
+ let a=Math.floor(Math.random()*20)+1;
+ let b=Math.floor(Math.random()*20)+1;
+ let op=Math.random()<.5?'+':'×';
+ mathAnswer=op==='+'?a+b:a*b;
+ document.getElementById('mathQuestion').innerText=a+' '+op+' '+b+' = ؟';
+ document.getElementById('mathInput').value='';
+ document.getElementById('mathMsg').innerText='';
+ go('math');
+}
+function checkMath(){
+ let n=Number(document.getElementById('mathInput').value);
+ let msg=document.getElementById('mathMsg');
+ if(n===mathAnswer){
+  msg.innerText='🔥 صحيح! +10 نقاط';
+  addPoints(10);
+  mathAnswer=null;
+ }else msg.innerText='حاول مرة ثانية 💪';
+}
+
+// ALI_EXTRA_GAMES_V2
+let memSeq=[],memPos=0,memLevel=1,memBusy=false;
+const memColors=["🔴","🔵","🟢","🟡"];
+
+function memoryStart(){
+ memSeq=[];memPos=0;memLevel=1;
+ go('memory');memNext();
+}
+function memNext(){
+ memBusy=true;memPos=0;
+ memSeq.push(Math.floor(Math.random()*4));
+ document.getElementById('memLevel').innerText='المستوى '+memLevel;
+ document.getElementById('memMsg').innerText='احفظ التسلسل!';
+ const box=document.getElementById('memButtons');
+ box.innerHTML='';
+ memColors.forEach((c,i)=>{
+  const b=document.createElement('button');
+  b.innerText=c;b.style.fontSize='30px';
+  b.onclick=()=>memTap(i);
+  box.appendChild(b);
+ });
+ let i=0;
+ function show(){
+  if(i>=memSeq.length){
+   memBusy=false;
+   document.getElementById('memMsg').innerText='كرر التسلسل!';
+   return;
+  }
+  const b=box.children[memSeq[i]];
+  b.style.transform='scale(1.3)';
+  setTimeout(()=>{b.style.transform='';i++;setTimeout(show,250)},450);
+ }
+ setTimeout(show,500);
+}
+function memTap(i){
+ if(memBusy)return;
+ if(i!==memSeq[memPos]){
+  memBusy=true;
+  document.getElementById('memMsg').innerText='انتهى التحدي! وصلت للمستوى '+memLevel;
+  addPoints(memLevel*5);
+  return;
+ }
+ memPos++;
+ if(memPos===memSeq.length){
+  memBusy=true;addPoints(5);memLevel++;
+  document.getElementById('memMsg').innerText='ممتاز! +5 نقاط';
+  setTimeout(memNext,900);
+ }
+}
+
+let secretCode,codeTries=0;
+function codeStart(){
+ let digits=[0,1,2,3,4,5,6,7,8,9];
+ digits.sort(()=>Math.random()-.5);
+ secretCode=digits.slice(0,3).join('');
+ codeTries=0;
+ document.getElementById('codeInput').value='';
+ document.getElementById('codeHint').innerText='عندك 8 محاولات.';
+ document.getElementById('codeMsg').innerText='';
+ go('codegame');
+}
+function codeCheck(){
+ let v=document.getElementById('codeInput').value;
+ if(!/^[0-9]{3}$/.test(v)){
+  document.getElementById('codeMsg').innerText='اكتب 3 أرقام.';
+  return;
+ }
+ if(codeTries>=8)return;
+ codeTries++;
+ let exact=0,near=0;
+ for(let i=0;i<3;i++){
+  if(v[i]===secretCode[i])exact++;
+  else if(secretCode.includes(v[i]))near++;
+ }
+ if(exact===3){
+  document.getElementById('codeMsg').innerText='عبقري! فكيت الشفرة! +30';
+  addPoints(30);codeTries=8;
+ }else{
+  document.getElementById('codeMsg').innerText=
+  exact+' صحيح بمكانه، '+near+' صحيح بمكان مختلف. المحاولة '+codeTries;
+  if(codeTries===8)
+   document.getElementById('codeMsg').innerText+=' الرقم هو '+secretCode;
+ }
+}
+
+const wordList=[
+ ['ةسردم','مدرسة'],['بوساح','حاسوب'],
+ ['ءاكذ','ذكاء'],['باتك','كتاب'],
+ ['ةعرس','سرعة'],['ةركف','فكرة'],
+ ['ةمجن','نجمة'],['قيرف','فريق']
+];
+let currentWord;
+function wordStart(){
+ currentWord=wordList[Math.floor(Math.random()*wordList.length)];
+ document.getElementById('scrambledWord').innerText=currentWord[0];
+ document.getElementById('wordInput').value='';
+ document.getElementById('wordMsg').innerText='';
+ go('wordgame');
+}
+function wordCheck(){
+ let v=document.getElementById('wordInput').value.trim();
+ if(v===currentWord[1]){
+  document.getElementById('wordMsg').innerText='صحيح! +10 نقاط';
+  addPoints(10);
+  wordStart();
+ }else{
+  document.getElementById('wordMsg').innerText='مو صحيح، حاول مرة ثانية!';
+ }
+}
+
+let raceAnswer=0,raceSeconds=60,raceCount=0,raceTimer=null;
+function raceQuestion(){
+ let a=Math.floor(Math.random()*30)+5;
+ let b=Math.floor(Math.random()*20)+2;
+ let op=Math.random()<.5?'+':'×';
+ raceAnswer=op==='+'?a+b:a*b;
+ document.getElementById('raceQuestion').innerText=a+' '+op+' '+b+' = ؟';
+ document.getElementById('raceInput').value='';
+}
+function raceStart(){
+ clearInterval(raceTimer);
+ raceSeconds=60;raceCount=0;
+ go('racegame');
+ document.getElementById('raceTime').innerText=60;
+ document.getElementById('raceMsg').innerText='انطلق!';
+ document.getElementById('racePoints').innerText='0 إجابة صحيحة';
+ document.getElementById('raceInput').disabled=false;
+ raceQuestion();
+ raceTimer=setInterval(()=>{
+  raceSeconds--;
+  document.getElementById('raceTime').innerText=raceSeconds;
+  if(raceSeconds<=0){
+   clearInterval(raceTimer);
+   raceAnswer=-1;
+   document.getElementById('raceQuestion').innerText='انتهى الوقت!';
+   document.getElementById('raceMsg').innerText='نتيجتك: '+raceCount;
+   document.getElementById('raceInput').disabled=true;
+   document.getElementById('racePoints').innerText='ربحت '+raceCount*5+' نقطة';
+   addPoints(raceCount*5);
+  }
+ },1000);
+}
+function raceCheck(){
+ if(raceAnswer===-1)return;
+ if(Number(document.getElementById('raceInput').value)===raceAnswer){
+  raceCount++;
+  document.getElementById('raceMsg').innerText='صحيح! استمر!';
+  document.getElementById('racePoints').innerText=raceCount+' إجابة صحيحة';
+  raceQuestion();
+ }else{
+  document.getElementById('raceMsg').innerText='خطأ! حاول مرة ثانية.';
+ }
+}
+
+</script>
+
+<section class="page" id="aliFinalPage">
+<div style="padding:22px;text-align:center">
+<h1 style="color:#ffd76a">رسالة إلك يا علي ❤️</h1>
+<div style="background:#202744;padding:22px;border-radius:20px;line-height:2.1;text-align:right">
+يا علي، ❤️
+
+أخيراً خلصت الألعاب، وقبل كلشي أريد أكلك إن هاي المفاجأة مو مجرد لعبة أو مجموعة أسئلة، وإنما رسالة بسيطة إلك من شخص حب يسويلك شي مميز.
+
+أعرف أن الامتحانات مو دائماً سهلة، وأعرف أن الدراسة تحتاج صبر وتركيز وتعب، ويمكن مرّيت بأوقات حسّيت بيها بالملل أو الضغط، بس المهم أنك وصلت للامتحان وجاوبت وحاولت بكل اللي عندك.
+
+أتمنى من كل قلبي تكون إجاباتك صحيحة، وتطلع نتيجتك مثل ما تتمنى وأحسن. وأتمنى من تسمع النتيجة تفرح وتنسى كل لحظات القلق والتعب.
+
+بس أريدك تتذكر أن مو درجة امتحان هي اللي تحدد قيمتك، ولا سؤال ما عرفته يقلل منك. أنت أكبر من نتيجة، ومستقبلك بعده مليان فرص وأيام حلوة.
+
+لا توقف طموحك على امتحان واحد، ولا تقارن نفسك بأحد. كل إنسان إله طريقه ووقته، والمهم تستمر وتحاول وتثق بنفسك.
+
+وأخيراً، شكراً لأنك جرّبت الألعاب ووصلت لهنا. أتمنى هالشي البسيط رسم ابتسامة على وجهك، لأنك تستاهل كل خير وفرحة.
+
+**أتمنالك النجاح من كل قلبي، وإن شاء الله أشوفك دائماً بأعلى المراتب.**
+
+صديقك عبدالله ❤️
+</div>
+<button onclick="go('home')" style="margin-top:20px">العودة للبداية</button>
+</div>
+</section>
+
+</body>
+</html>
+
